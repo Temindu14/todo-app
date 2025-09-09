@@ -8,7 +8,7 @@ interface Todo {
   completed: boolean;
 }
 
-const NGROK_URL = 'https://037abf333eb4.ngrok-free.app/backend//ToDoServlet';
+const BASE = 'https://cf516a39a8ef.ngrok-free.app/backend//ToDoServlet';
 
 export default function App() {
   const [todos, setTodos] = useState<Todo[]>([]);
@@ -21,7 +21,7 @@ export default function App() {
 
   const fetchTodos = async () => {
     try {
-      const response = await fetch(NGROK_URL);
+      const response = await fetch(BASE);
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
@@ -44,7 +44,7 @@ export default function App() {
     };
 
     try {
-      const response = await fetch(NGROK_URL, {
+      const response = await fetch(BASE, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -72,7 +72,7 @@ export default function App() {
     };
 
     try {
-      const response = await fetch(NGROK_URL, {
+      const response = await fetch(BASE, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -95,7 +95,7 @@ export default function App() {
     // console.log('Deleting todo with ID:', id);
     
     try {
-      const response = await fetch(`${NGROK_URL}?id=${id}`, {
+      const response = await fetch(`${BASE}?id=${id}`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
@@ -216,216 +216,256 @@ export default function App() {
   );
 }
 
+
+const PALETTE = {
+  bg:        '#0B1220',  
+  surface:   '#0F172A',  
+  surfaceHi: '#111827',  
+  text:      '#E5E7EB',  
+  textMute:  '#9CA3AF',  
+  border:    'rgba(255,255,255,0.08)',
+  primary:   '#3B82F6',  
+  primaryHi: '#60A5FA',
+  success:   '#22C55E',  
+  warn:      '#F59E0B',  
+  dangerBg:  'rgba(239, 68, 68, 0.12)', 
+  dangerBd:  'rgba(239, 68, 68, 0.35)',
+};
+
 const styles = StyleSheet.create({
 
   subtitlePending: {
     fontSize: 14,
-    color: '#650bf5ff',
+    color: PALETTE.warn,
     fontWeight: '500',
   },
   subtitleComplete: {
     fontSize: 14,
-    color: '#10b967ff',
+    color: PALETTE.success,
     fontWeight: '500',
   },
+
   container: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: PALETTE.bg,
     paddingTop: 60,
   },
+
   centerContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#F8FAFC',
+    backgroundColor: PALETTE.surface,
   },
+
   loadingText: {
     marginTop: 12,
-    color: '#ada8b6ff',
+    color: PALETTE.textMute,
     fontSize: 16,
     fontWeight: '500',
   },
+
   header: {
     paddingHorizontal: 20,
     paddingBottom: 24,
     borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
-    backgroundColor: '#ccd4ffff',
-    shadowColor: '#121128ff',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.05,
+    borderBottomColor: PALETTE.border,
+    backgroundColor: PALETTE.surface,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
     shadowRadius: 8,
     elevation: 3,
   },
+
   title: {
     fontSize: 32,
     fontWeight: '700',
-    color: '#111827',
+    color: PALETTE.text,
     marginBottom: 2,
     marginTop: 8,
   },
+
   subtitle: {
     fontSize: 14,
-    color: '#6f5684ff',
+    color: PALETTE.textMute,
     fontWeight: '500',
   },
+
   inputContainer: {
     flexDirection: 'row',
     padding: 20,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'transparent',
     gap: 12,
   },
+
   inputWrapper: {
     flex: 1,
     shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.2,
+    shadowRadius: 3,
     elevation: 1,
   },
+
   input: {
-    backgroundColor: '#e9e0ffff',
+    backgroundColor: PALETTE.surfaceHi,
     borderWidth: 1,
-    borderColor: '#e8e8e8ff',
+    borderColor: PALETTE.border,
     borderRadius: 12,
     padding: 16,
     fontSize: 16,
-    color: '#111827',
+    color: PALETTE.text,
     fontWeight: '500',
   },
+
   addButton: {
-    backgroundColor: '#6366F1',
+    backgroundColor: PALETTE.primary,
     width: 52,
     height: 52,
     borderRadius: 26,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#6366F1',
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.35,
+    shadowRadius: 10,
     elevation: 6,
   },
+
   addButtonDisabled: {
-    backgroundColor: '#D1D5DB',
-    shadowOpacity: 0.1,
+    backgroundColor: PALETTE.primaryHi,
+    opacity: 0.6,
   },
+
   addButtonText: {
-    color: '#9287f7ff',
-    fontSize: 24,
-    fontWeight: '600',
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '700',
   },
+
   todoList: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: 'transparent',
   },
+
   todoItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: PALETTE.surfaceHi,
     marginHorizontal: 20,
-    marginVertical: 4,
+    marginVertical: 6,
     borderRadius: 16,
     padding: 16,
+    borderWidth: 1,
+    borderColor: PALETTE.border,
     shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.08,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
     shadowRadius: 8,
     elevation: 3,
   },
+
   todoContent: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
   },
+
   checkboxContainer: {
     marginRight: 12,
   },
+
   checkbox: {
     width: 24,
     height: 24,
-    borderRadius: 12,
+    borderRadius: 8,
     borderWidth: 2,
-    borderColor: '#D1D5DB',
+    borderColor: PALETTE.border,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: PALETTE.surface,
   },
+
   checkboxCompleted: {
-    backgroundColor: '#10B981',
-    borderColor: '#10B981',
+    backgroundColor: PALETTE.success,
+    borderColor: PALETTE.success,
   },
+
   checkmark: {
-    color: 'white',
-    fontSize: 14,
+    color: '#FFFFFF',
+    fontSize: 12,
     fontWeight: 'bold',
   },
+
   todoTextContainer: {
     flex: 1,
   },
+
   todoText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#111827',
+    color: PALETTE.text,
     lineHeight: 20,
   },
+
   completedText: {
     textDecorationLine: 'line-through',
-    color: '#9CA3AF',
+    color: '#6B7280',
   },
+
   statusContainer: {
     marginTop: 4,
   },
+
   statusText: {
     fontSize: 12,
-    color: '#F59E0B',
+    color: PALETTE.warn,
     fontWeight: '500',
   },
+
   statusCompleted: {
-    color: '#10B981',
+    color: PALETTE.success,
   },
+
   deleteButton: {
-    backgroundColor: '#FEF2F2',
+    backgroundColor: PALETTE.dangerBg,
     padding: 8,
     borderRadius: 8,
     marginLeft: 8,
     borderWidth: 1,
-    borderColor: '#FECACA',
+    borderColor: PALETTE.dangerBd,
   },
+
   deleteText: {
-    fontSize: 16,
+    fontSize: 14,
+    color: '#EF4444', 
+    fontWeight: '700',
   },
+
   emptyContainer: {
     alignItems: 'center',
     justifyContent: 'center',
     paddingTop: 80,
     paddingHorizontal: 40,
   },
+
   emptyIcon: {
-    fontSize: 48,
+    fontSize: 40, 
     marginBottom: 16,
+    color: PALETTE.textMute,
   },
+
   emptyText: {
     fontSize: 20,
     fontWeight: '600',
-    color: '#8673a5ff',
+    color: PALETTE.text,
     marginBottom: 8,
   },
+
   emptySubtext: {
     fontSize: 14,
-    color: '#954fdbff',
+    color: PALETTE.textMute,
     textAlign: 'center',
     lineHeight: 20,
   },

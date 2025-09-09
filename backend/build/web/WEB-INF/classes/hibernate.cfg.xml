@@ -8,7 +8,7 @@
         <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
         <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/todo_db?useSSL=false</property>
         <property name="hibernate.connection.username">root</property>
-        <property name="hibernate.connection.password">Vimandya@20030908</property>
+        <property name="hibernate.connection.password">Thet3mjoY$</property>
         <property name="hibernate.show_sql">true</property>
         <mapping class="hibernate.ToDos"/>
     </session-factory>
