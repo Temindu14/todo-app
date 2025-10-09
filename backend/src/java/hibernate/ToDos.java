@@ -14,7 +14,7 @@ import javax.persistence.Table;
 
 /**
  *
- * @author Oshen Sathsara <oshensathsara2003@gmail.com>
+ * @author  <temindu14@gmai.com.>
  */
 @Entity
 @Table(name = "todos")

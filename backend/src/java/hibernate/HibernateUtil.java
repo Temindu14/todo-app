@@ -9,7 +9,7 @@ import org.hibernate.cfg.Configuration;
 
 /**
  *
- * @author Oshen Sathsara <oshensathsara2003@gmail.com>
+ * @author  <temindu14@gmail.com@gmail.>
  */
 public class HibernateUtil {
 

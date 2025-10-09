@@ -8,7 +8,8 @@ interface Todo {
   completed: boolean;
 }
 
-const BASE = 'https://cf516a39a8ef.ngrok-free.app/backend//ToDoServlet';
+const BASE = 'http://192.168.1.3:8080/backend/ToDoServlet';
+
 
 export default function App() {
   const [todos, setTodos] = useState<Todo[]>([]);
@@ -92,7 +93,6 @@ export default function App() {
   };
 
   const deleteTodo = async (id: number) => {
-    // console.log('Deleting todo with ID:', id);
     
     try {
       const response = await fetch(`${BASE}?id=${id}`, {
@@ -102,7 +102,6 @@ export default function App() {
         },
       });
 
-      // console.log('Delete response status:', response.status);
       
       if (response.ok) {
         console.log('Todo deleted successfully');
@@ -165,7 +164,7 @@ export default function App() {
       <StatusBar style="dark" />
       
       <View style={styles.header}>
-        <Text style={styles.title}>To Do🗒️</Text>
+        <Text style={styles.title}>ToDo App🗒️</Text>
         <Text>
           <Text style={styles.subtitlePending}>
             {todos.filter(todo => !todo.completed).length} pending
@@ -183,7 +182,7 @@ export default function App() {
             style={styles.input}
             value={newTodo}
             onChangeText={setNewTodo}
-            placeholder="What needs to be done?"
+            placeholder="Add Your Task"
             placeholderTextColor="#7e65a1ff"
             onSubmitEditing={addTodo}
           />
@@ -207,8 +206,8 @@ export default function App() {
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
             <Text style={styles.emptyIcon}>📝</Text>
-            <Text style={styles.emptyText}>No tasks yet</Text>
-            <Text style={styles.emptySubtext}>Add your first task above to get started!</Text>
+            <Text style={styles.emptyText}>No current Tasks</Text>
+            <Text style={styles.emptySubtext}>Add your first task here!</Text>
           </View>
         }
       />

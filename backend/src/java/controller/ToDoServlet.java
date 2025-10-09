@@ -20,7 +20,7 @@ import org.hibernate.Session;
 
 /**
  *
- * @author Oshen Sathsara <oshensathsara2003@gmail.com>
+ * @author  <temindu14@gmail.>
  */
 @WebServlet(name = "ToDoServlet", urlPatterns = {"/ToDoServlet"})
 public class ToDoServlet extends HttpServlet {
@@ -67,7 +67,7 @@ public class ToDoServlet extends HttpServlet {
         response.setCharacterEncoding("UTF-8");
 
         try {
-            // Read JSON from request body
+            
             StringBuilder sb = new StringBuilder();
             BufferedReader reader = request.getReader();
             String line;
@@ -76,7 +76,7 @@ public class ToDoServlet extends HttpServlet {
             }
             String jsonBody = sb.toString();
 
-            // Parse JSON
+            
             JsonObject jsonObject = JsonParser.parseString(jsonBody).getAsJsonObject();
             String title = jsonObject.get("title").getAsString();
             boolean completed = jsonObject.has("completed") && jsonObject.get("completed").getAsBoolean();
@@ -132,7 +132,7 @@ public class ToDoServlet extends HttpServlet {
         response.setCharacterEncoding("UTF-8");
 
         try {
-            // Read JSON from request body
+            
             StringBuilder sb = new StringBuilder();
             BufferedReader reader = request.getReader();
             String line;
@@ -141,7 +141,7 @@ public class ToDoServlet extends HttpServlet {
             }
             String jsonBody = sb.toString();
 
-            // Parse JSON
+            
             JsonObject jsonObject = JsonParser.parseString(jsonBody).getAsJsonObject();
 
             if (!jsonObject.has("id") || !jsonObject.has("title")) {
@@ -206,11 +206,11 @@ protected void doDelete(HttpServletRequest request, HttpServletResponse response
     response.setContentType("application/json");
     response.setCharacterEncoding("UTF-8");
 
-    // Try to get ID from URL parameter first
+    
     String idParam = request.getParameter("id");
     
     if (idParam != null && !idParam.trim().isEmpty()) {
-        // Use URL parameter approach
+        
         System.out.println("Using URL parameter: " + idParam);
         
         try {
@@ -224,11 +224,11 @@ protected void doDelete(HttpServletRequest request, HttpServletResponse response
         }
     }
 
-    // Fallback to request body approach
+    
     System.out.println("No URL parameter found, trying request body");
     
     try {
-        // Read from request body 
+        
         StringBuilder sb = new StringBuilder();
         String line;
         
